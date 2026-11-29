@@ -38,9 +38,7 @@ const variants = {
 // Alert
 // Usage:
 // <Alert variant="success" title="Success">
-//     <Text className="text-green-700">
-//         Data berhasil disimpan.
-//     </Text>
+//   Data berhasil disimpan.
 // </Alert>
 export default function Alert({
   children,
@@ -60,7 +58,11 @@ export default function Alert({
         <Text className={`mb-1 font-bold ${color.title}`}>{title}</Text>
       )}
 
-      {children}
+      {typeof children === "string" || typeof children === "number" ? (
+        <Text className={color.text}>{children}</Text>
+      ) : (
+        children
+      )}
     </View>
   );
 }
@@ -68,25 +70,17 @@ export default function Alert({
 // Complete Usage:
 //
 // <Alert variant="success" title="Success">
-//     <Text className="text-green-700">
-//         Data berhasil disimpan.
-//     </Text>
+//   Data berhasil disimpan.
 // </Alert>
 //
 // <Alert variant="danger" title="Error">
-//     <Text className="text-red-700">
-//         Terjadi kesalahan saat menyimpan data.
-//     </Text>
+//   Terjadi kesalahan saat menyimpan data.
 // </Alert>
 //
 // <Alert variant="warning" title="Warning">
-//     <Text className="text-yellow-800">
-//         Periksa kembali data yang dimasukkan.
-//     </Text>
+//   Periksa kembali data yang dimasukkan.
 // </Alert>
 //
 // <Alert variant="info">
-//     <Text className="text-cyan-700">
-//         Informasi tambahan untuk pengguna.
-//     </Text>
+//   Informasi tambahan untuk pengguna.
 // </Alert>

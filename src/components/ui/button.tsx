@@ -1,4 +1,4 @@
-import { Pressable, type PressableProps } from "react-native";
+import { Pressable, Text, type PressableProps } from "react-native";
 
 interface Props extends PressableProps {
   children: React.ReactNode;
@@ -14,6 +14,7 @@ interface Props extends PressableProps {
     | "outline";
   size?: "sm" | "md" | "lg";
   className?: string;
+  textClassName?: string;
 }
 
 const variants = {
@@ -36,15 +37,15 @@ const sizes = {
 
 // Button
 // Usage:
-// <Button onPress={() => console.log("Clicked")}>
-//     <Text className="text-white font-medium">Submit</Text>
-// </Button>
+// <Button onPress={() => console.log("Clicked")}>Submit</Button>
+
 export default function Button({
   children,
   variant = "primary",
   size = "md",
   disabled = false,
   className,
+  textClassName,
   ...props
 }: Props) {
   const textColor =
@@ -54,6 +55,15 @@ export default function Button({
         ? "text-blue-600"
         : "text-white";
 
+  const content =
+    typeof children === "string" || typeof children === "number" ? (
+      <Text className={`${textColor} font-medium ${textClassName ?? ""}`}>
+        {children}
+      </Text>
+    ) : (
+      children
+    );
+
   return (
     <Pressable
       {...props}
@@ -61,7 +71,7 @@ export default function Button({
       accessibilityRole="button"
       className={`items-center justify-center rounded-md ${variants[variant]} ${sizes[size]} ${disabled ? "opacity-50" : ""} ${className ?? ""}`}
     >
-      {children}
+      {content}
     </Pressable>
   );
 }
@@ -69,21 +79,25 @@ export default function Button({
 // Complete Usage:
 //
 // <Button onPress={() => console.log("Primary")}>
-//     <Text className="text-white font-medium">Primary</Text>
+//     Primary
 // </Button>
 //
 // <Button variant="success" size="lg" onPress={() => {}}>
-//     <Text className="text-white font-medium">Success</Text>
+//     Success
 // </Button>
 //
 // <Button variant="danger" size="sm" onPress={() => {}}>
-//     <Text className="text-white font-medium">Delete</Text>
+//     Delete
 // </Button>
 //
 // <Button variant="outline" onPress={() => {}}>
-//     <Text className="text-blue-600 font-medium">Cancel</Text>
+//     Cancel
 // </Button>
 //
 // <Button disabled onPress={() => {}}>
-//     <Text className="text-white">Disabled</Text>
+//     Disabled
+// </Button>
+//
+// <Button textClassName="text-lg font-bold">
+//     Custom Text
 // </Button>
