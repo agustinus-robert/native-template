@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
+import {
+  Bell,
+  Home,
+  Search,
+  Settings,
+  Trash2,
+  User,
+} from "lucide-react-native";
+
 import Row from "@/components/grid/row";
 import Accordion from "@/components/ui/accordion";
 import Alert from "@/components/ui/alert";
@@ -10,12 +19,16 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import Check from "@/components/ui/check";
 import FormControl from "@/components/ui/form-control";
+import Icon from "@/components/ui/icon";
 import Image from "@/components/ui/image";
 import InputGroup from "@/components/ui/input-group";
+import ListGroup from "@/components/ui/list-group";
 import Modal from "@/components/ui/modal";
+import Progress from "@/components/ui/progress";
 import Radio from "@/components/ui/radio";
 import Range from "@/components/ui/range";
 import Select from "@/components/ui/select";
+import Spinner from "@/components/ui/spinner";
 import Table from "@/components/ui/table";
 import Tabs from "@/components/ui/tabs";
 import Validation from "@/components/ui/validation";
@@ -80,6 +93,7 @@ export default function Index() {
               <Alert variant="success" title="Success">
                 Data berhasil disimpan.
               </Alert>
+
               <Alert variant="danger" title="Error">
                 Terjadi kesalahan.
               </Alert>
@@ -93,6 +107,7 @@ export default function Index() {
               <Card.Header>
                 <Text className="font-bold">Card Header</Text>
               </Card.Header>
+
               <Image
                 source={{
                   uri: "https://picsum.photos/800/400",
@@ -100,12 +115,14 @@ export default function Index() {
                 className="w-100 card-img-top"
                 style={{ height: 160 }}
               />
+
               <Card.Body>
                 <Text className="text-lg font-bold">Card Title</Text>
                 <Text className="mt-2 text-slate-500">
                   Contoh penggunaan komponen Card.
                 </Text>
               </Card.Body>
+
               <Card.Footer>
                 <Text className="text-slate-500">Card Footer</Text>
               </Card.Footer>
@@ -122,9 +139,123 @@ export default function Index() {
             </Accordion>
           </View>
 
+          {/* List Group */}
+          <View>
+            <Text className="mb-3 text-xl font-bold">List Group</Text>
+
+            <ListGroup>
+              <ListGroup.Item active>Home</ListGroup.Item>
+              <ListGroup.Item>Profile</ListGroup.Item>
+              <ListGroup.Item>Settings</ListGroup.Item>
+              <ListGroup.Item disabled>Disabled</ListGroup.Item>
+            </ListGroup>
+
+            <Text className="mb-3 mt-4 font-semibold text-slate-700">
+              List Group Variants
+            </Text>
+
+            <ListGroup>
+              <ListGroup.Item variant="success">Berhasil</ListGroup.Item>
+              <ListGroup.Item variant="danger">Gagal</ListGroup.Item>
+              <ListGroup.Item variant="warning">Peringatan</ListGroup.Item>
+              <ListGroup.Item variant="info">Informasi</ListGroup.Item>
+            </ListGroup>
+          </View>
+
+          {/* Progress */}
+          <View>
+            <Text className="mb-3 text-xl font-bold">Progress</Text>
+
+            <View className="gap-4 rounded-xl bg-white p-4">
+              <View className="gap-2">
+                <Text className="font-medium text-slate-700">Primary</Text>
+                <Progress value={75} showLabel />
+              </View>
+
+              <View className="gap-2">
+                <Text className="font-medium text-slate-700">Success</Text>
+                <Progress value={90} variant="success" showLabel />
+              </View>
+
+              <View className="gap-2">
+                <Text className="font-medium text-slate-700">Warning</Text>
+                <Progress value={45} variant="warning" showLabel />
+              </View>
+
+              <View className="gap-2">
+                <Text className="font-medium text-slate-700">Danger</Text>
+                <Progress value={30} variant="danger" showLabel />
+              </View>
+
+              <View className="gap-2">
+                <Text className="font-medium text-slate-700">
+                  Custom Height
+                </Text>
+                <Progress value={65} variant="info" height={24} showLabel />
+              </View>
+            </View>
+          </View>
+
+          {/* Spinner */}
+          <View>
+            <Text className="mb-3 text-xl font-bold">Spinner</Text>
+
+            <View className="gap-4 rounded-xl bg-white p-4">
+              <Row gutterX={20} alignItems="center">
+                <Spinner size="sm" />
+                <Spinner size="md" />
+                <Spinner size="lg" />
+              </Row>
+
+              <Spinner variant="success" label="Memuat data..." />
+              <Spinner variant="danger" label="Terjadi kesalahan" />
+              <Spinner variant="warning" label="Mohon tunggu..." />
+            </View>
+          </View>
+
+          {/* Icon */}
+          <View>
+            <Text className="mb-3 text-xl font-bold">Lucide Icons</Text>
+
+            <View className="rounded-xl bg-white p-4">
+              <Row gutterX={20} gutterY={20} alignItems="center">
+                <View className="items-center gap-2">
+                  <Icon icon={Home} size={28} />
+                  <Text className="text-xs text-slate-500">Home</Text>
+                </View>
+
+                <View className="items-center gap-2">
+                  <Icon icon={User} size={28} color="#2563eb" />
+                  <Text className="text-xs text-slate-500">User</Text>
+                </View>
+
+                <View className="items-center gap-2">
+                  <Icon icon={Settings} size={28} />
+                  <Text className="text-xs text-slate-500">Settings</Text>
+                </View>
+
+                <View className="items-center gap-2">
+                  <Icon icon={Search} size={28} />
+                  <Text className="text-xs text-slate-500">Search</Text>
+                </View>
+
+                <View className="items-center gap-2">
+                  <Icon icon={Bell} size={28} color="#ca8a04" />
+                  <Text className="text-xs text-slate-500">Bell</Text>
+                </View>
+
+                <View className="items-center gap-2">
+                  <Icon icon={Trash2} size={28} color="#dc2626" />
+                  <Text className="text-xs text-slate-500">Trash</Text>
+                </View>
+              </Row>
+            </View>
+          </View>
+
           {/* Form Controls */}
           <View>
             <Text className="mb-3 text-xl font-bold">Form Controls</Text>
+
             <View className="gap-4 rounded-xl bg-white p-4">
               <FormControl
                 label="Nama"
@@ -191,6 +322,7 @@ export default function Index() {
           {/* Tabs */}
           <View>
             <Text className="mb-3 text-xl font-bold">Tabs</Text>
+
             <View className="rounded-xl bg-white p-4">
               <Tabs
                 items={[
@@ -217,6 +349,7 @@ export default function Index() {
           {/* Table */}
           <View>
             <Text className="mb-3 text-xl font-bold">Table</Text>
+
             <Table
               bordered
               striped
@@ -248,6 +381,7 @@ export default function Index() {
           {/* Modal */}
           <View>
             <Text className="mb-3 text-xl font-bold">Modal</Text>
+
             <Button onPress={() => setModalVisible(true)}>Open Modal</Button>
 
             <Modal
